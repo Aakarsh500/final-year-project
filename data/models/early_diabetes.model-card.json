@@ -1,0 +1,83 @@
+{
+  "family": "early-diabetes-uci",
+  "model_name": "UCI Early Stage Diabetes logistic baseline",
+  "version": "early-diabetes-uci-logistic-v1-seed42",
+  "trained_at": "2026-08-19T12:06:28+00:00",
+  "dataset_doi": "https://doi.org/10.24432/C5VG8H",
+  "features": [
+    "age",
+    "gender",
+    "polyuria",
+    "polydipsia",
+    "sudden_weight_loss",
+    "weakness",
+    "polyphagia",
+    "genital_thrush",
+    "visual_blurring",
+    "itching",
+    "irritability",
+    "delayed_healing",
+    "partial_paresis",
+    "muscle_stiffness",
+    "alopecia",
+    "obesity"
+  ],
+  "metrics": {
+    "accuracy": 0.9154,
+    "balanced_accuracy": 0.9237,
+    "roc_auc": 0.9647,
+    "average_precision": 0.983,
+    "precision": 0.9726,
+    "sensitivity": 0.8875,
+    "specificity": 0.96,
+    "f1": 0.9281,
+    "brier_score": 0.0675,
+    "log_loss": 0.2344,
+    "confusion_matrix": [
+      [
+        48,
+        2
+      ],
+      [
+        9,
+        71
+      ]
+    ],
+    "test_positive_rate": 0.6154,
+    "test_size": 130
+  },
+  "sklearn_version": "1.9.0",
+  "training_size": 390,
+  "cohort_size": 520,
+  "positive_rate": 0.6154,
+  "split": "fixed stratified 75/25 holdout",
+  "seed": 42,
+  "numeric_features": [
+    "age"
+  ],
+  "categorical_features": [
+    "gender",
+    "polyuria",
+    "polydipsia",
+    "sudden_weight_loss",
+    "weakness",
+    "polyphagia",
+    "genital_thrush",
+    "visual_blurring",
+    "itching",
+    "irritability",
+    "delayed_healing",
+    "partial_paresis",
+    "muscle_stiffness",
+    "alopecia",
+    "obesity"
+  ],
+  "missingness": "median numeric imputation; most-frequent categorical imputation fitted on training only",
+  "intended_use": "software/research demonstration only",
+  "limitations": [
+    "Historical single-cohort benchmark with substantial domain-shift risk.",
+    "No prospective, external, subgroup-fairness, or clinical-impact validation.",
+    "Probabilities are not calibrated for individual clinical use.",
+    "Feature contributions are associative logistic terms, not causal effects."
+  ]
+}

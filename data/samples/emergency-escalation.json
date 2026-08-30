@@ -1,0 +1,19 @@
+{
+  "case_id": "demo-emergency-escalation",
+  "title": "Synthetic emergency-rule demonstration",
+  "source": "synthetic",
+  "age_years": 64,
+  "sex_at_birth": "male",
+  "symptoms": ["severe chest pain", "severe difficulty breathing", "diaphoresis"],
+  "conditions": ["hypertension"],
+  "medications": [],
+  "observations": {
+    "oxygen_saturation": 82,
+    "systolic_blood_pressure": 76,
+    "diastolic_blood_pressure": 44,
+    "heart_rate": 132
+  },
+  "timeline": [],
+  "clinical_note": "Synthetic safety test only."
+}
+

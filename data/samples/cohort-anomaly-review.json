@@ -1,0 +1,34 @@
+{
+  "case_id": "demo-cohort-anomaly-review",
+  "title": "Synthetic anomaly-cluster review",
+  "source": "synthetic",
+  "age_years": 34,
+  "sex_at_birth": "female",
+  "symptoms": [
+    "progressive neurologic symptoms",
+    "unexplained recurrent fever",
+    "exercise intolerance",
+    "episodic rash",
+    "joint pain",
+    "fatigue",
+    "sensory changes",
+    "night sweats"
+  ],
+  "conditions": [
+    "undiagnosed multisystem illness",
+    "joint hypermobility",
+    "anemia",
+    "autonomic symptoms"
+  ],
+  "medications": [],
+  "observations": {
+    "heart_rate": 92,
+    "oxygen_saturation": 97,
+    "temperature_celsius": 37.2,
+    "c_reactive_protein": 28,
+    "creatine_kinase": 740,
+    "lactate": 2.6
+  },
+  "timeline": [],
+  "clinical_note": "Synthetic rare-disease research case with a diagnostic odyssey, family clustering, and an atypical presentation. The goal is anomaly-oriented comparison, not diagnosis."
+}

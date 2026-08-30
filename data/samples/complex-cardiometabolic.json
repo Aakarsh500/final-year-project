@@ -1,0 +1,46 @@
+{
+  "case_id": "demo-complex-cardio-metabolic",
+  "title": "Synthetic cardiometabolic review",
+  "source": "synthetic",
+  "age_years": 58,
+  "sex_at_birth": "male",
+  "symptoms": [
+    "chest pain",
+    "dyspnea",
+    "polyuria",
+    "polydipsia",
+    "weakness",
+    "visual blurring",
+    "obesity"
+  ],
+  "conditions": ["hypertension", "dyslipidemia", "obesity"],
+  "medications": ["medication list intentionally omitted in synthetic demo"],
+  "observations": {
+    "symptom_screen_complete": true,
+    "chest_pain_type": 2,
+    "resting_blood_pressure": 148,
+    "diastolic_blood_pressure": 92,
+    "cholesterol": 268,
+    "fasting_blood_sugar_gt_120": true,
+    "rest_ecg": 1,
+    "max_heart_rate": 132,
+    "exercise_induced_angina": true,
+    "st_depression": 1.8,
+    "st_slope": 2,
+    "major_vessels": 1,
+    "thal": 7,
+    "bmi": 32.4,
+    "fasting_blood_glucose": 154,
+    "heart_rate": 88,
+    "oxygen_saturation": 96
+  },
+  "timeline": [
+    {"name": "fasting_blood_glucose", "value": 142, "unit": "mg/dL", "recorded_at": "2026-08-10T08:00:00Z"},
+    {"name": "fasting_blood_glucose", "value": 149, "unit": "mg/dL", "recorded_at": "2026-08-13T08:00:00Z"},
+    {"name": "fasting_blood_glucose", "value": 154, "unit": "mg/dL", "recorded_at": "2026-08-16T08:00:00Z"},
+    {"name": "resting_blood_pressure", "value": 144, "unit": "mmHg", "recorded_at": "2026-08-10T08:05:00Z"},
+    {"name": "resting_blood_pressure", "value": 148, "unit": "mmHg", "recorded_at": "2026-08-16T08:05:00Z"}
+  ],
+  "clinical_note": "Synthetic deidentified case. Exertional discomfort and metabolic symptoms require joint clinician review."
+}
+

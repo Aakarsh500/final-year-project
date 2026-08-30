@@ -1,0 +1,28 @@
+{
+  "case_id": "demo-incomplete-rare-signal",
+  "title": "Synthetic unresolved multisystem pattern",
+  "source": "synthetic",
+  "age_years": 29,
+  "sex_at_birth": "female",
+  "symptoms": [
+    "progressive neurologic symptoms",
+    "exercise intolerance",
+    "unexplained recurrent fever",
+    "visual blurring",
+    "weakness",
+    "itching",
+    "sudden weight loss",
+    "palpitations",
+    "syncope"
+  ],
+  "conditions": ["undiagnosed multisystem illness", "anemia", "migraine", "joint hypermobility"],
+  "medications": [],
+  "observations": {
+    "heart_rate": 106,
+    "oxygen_saturation": 95,
+    "temperature_celsius": 37.8
+  },
+  "timeline": [],
+  "clinical_note": "Synthetic case with a diagnostic odyssey, atypical presentation, family clustering, and uncertain prior work-up."
+}
+

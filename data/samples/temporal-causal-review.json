@@ -1,0 +1,24 @@
+{
+  "case_id": "demo-temporal-causal-review",
+  "title": "Synthetic before/after causal-assumption review",
+  "source": "synthetic",
+  "age_years": 47,
+  "sex_at_birth": "female",
+  "symptoms": ["fatigue", "palpitations"],
+  "conditions": ["hypertension", "anxiety"],
+  "medications": ["study exposure recorded without drug identity"],
+  "observations": {
+    "systolic_blood_pressure": 136,
+    "diastolic_blood_pressure": 84,
+    "heart_rate": 78
+  },
+  "timeline": [
+    {"name": "heart_rate", "value": 96, "unit": "beats/min", "recorded_at": "2026-08-01T08:00:00Z"},
+    {"name": "heart_rate", "value": 91, "unit": "beats/min", "recorded_at": "2026-08-03T08:00:00Z"},
+    {"name": "heart_rate", "value": 86, "unit": "beats/min", "recorded_at": "2026-08-05T08:00:00Z"},
+    {"name": "heart_rate", "value": 81, "unit": "beats/min", "recorded_at": "2026-08-07T08:00:00Z"},
+    {"name": "heart_rate", "value": 78, "unit": "beats/min", "recorded_at": "2026-08-09T08:00:00Z"}
+  ],
+  "clinical_note": "Research question: heart rate before and after starting an exposure. Confounding and concurrent changes are unknown."
+}
+
