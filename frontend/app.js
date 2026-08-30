@@ -92,8 +92,8 @@ function renderHealth(health) {
   }
   if (!health?.ai_configured && aiInput.checked) $("modeDeterministic").checked = true;
   $("providerBadge").textContent = health?.ai_configured
-    ? `Modes · Local + ${health.ai_model} ${health.ai_reasoning_effort}`
-    : "Mode · Local only";
+    ? `Deterministic + ${health.ai_model} ${health.ai_reasoning_effort}`
+    : "Deterministic only";
   $("aiModeTag").textContent = health?.ai_configured ? "Luna · low" : "Setup needed";
   updateModeUI();
 }
@@ -109,10 +109,10 @@ function updateModeUI() {
   $("aiModeOption").classList.toggle("selected", aiSelected);
   $("aiModeOption").classList.toggle("unavailable", !state.health?.ai_configured);
   $("aiDisclosure").classList.toggle("hidden", !aiSelected);
-  $("analyzeButtonLabel").textContent = aiSelected ? "Run transparent AI team" : "Run deterministic analysis";
+  $("analyzeButtonLabel").textContent = aiSelected ? "Run AI analysis" : "Run deterministic analysis";
   const fallback = $("fallbackNotice");
   if (aiSelected && state.health?.ai_configured) {
-    fallback.textContent = "Safety fallback is active: every Luna conclusion is checked against local boundaries; a failed or unsafe call keeps the deterministic baseline.";
+    fallback.textContent = "AI failures fall back to the deterministic result.";
     fallback.classList.remove("hidden");
   } else {
     fallback.classList.add("hidden");
@@ -301,7 +301,7 @@ function setLoading(active, mode) {
     state.progressEvents = [];
     $("safetyBanner").classList.add("hidden");
     $("runTimeline").innerHTML = '<p class="trace-waiting">Connected. Waiting for a validated backend event…</p>';
-    $("loadingLabel").textContent = "Waiting for the first backend event…";
+    $("loadingLabel").textContent = "Waiting for backend...";
     $("loadingModeBadge").textContent = mode === "ai-agents"
       ? `AI coordinator · ${state.health?.ai_model || "gpt-5.6-luna"} · ${state.health?.ai_reasoning_effort || "low"} reasoning`
       : "Deterministic coordinator · local execution";

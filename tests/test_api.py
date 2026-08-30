@@ -13,7 +13,7 @@ def test_health_samples_analyze_and_history(settings) -> None:
     with TestClient(app) as client:
         landing = client.get("/")
         assert landing.status_code == 200
-        assert "Dynamic Agentic Scout Framework" in landing.text
+        assert "DASF Clinical Analysis" in landing.text
         assert "default-src 'self'" in landing.headers["content-security-policy"]
         assert client.get("/static/favicon.svg").status_code == 200
         health = client.get("/api/health")

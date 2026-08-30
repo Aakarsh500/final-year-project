@@ -3,62 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="DASF clinical analytics research workbench" />
-    <title>DASF · Dynamic Agentic Scout Framework</title>
+    <meta name="description" content="DASF clinical analysis" />
+    <title>DASF Clinical Analysis</title>
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/static/styles.css?v=0.2.0" />
-    <script src="/static/app.js?v=0.2.0" defer></script>
+    <link rel="stylesheet" href="/static/styles.css?v=0.3.0" />
+    <script src="/static/app.js?v=0.3.0" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to analysis</a>
-    <header class="topbar">
-      <div class="brand" aria-label="Dynamic Agentic Scout Framework">
-        <span class="brand-mark" aria-hidden="true">D</span>
-        <span>
-          <strong>DASF</strong>
-          <small>Clinical analytics research workbench</small>
-        </span>
-      </div>
-      <div class="topbar-actions">
-        <span id="providerBadge" class="badge badge-neutral">Provider · checking</span>
-        <span id="healthBadge" class="health-badge"><i aria-hidden="true"></i> Connecting</span>
-        <a class="text-link" href="/docs" target="_blank" rel="noreferrer">API docs ↗</a>
+    <header class="site-header">
+      <div class="container header-row">
+        <strong>DASF Clinical Analysis</strong>
+        <div class="status-row">
+          <span id="providerBadge" class="badge">Checking provider</span>
+          <span id="healthBadge" class="badge">Connecting</span>
+          <a href="/docs" target="_blank" rel="noreferrer">API docs</a>
+        </div>
       </div>
     </header>
 
-    <div class="app-shell">
-      <aside class="case-panel" aria-label="Case setup">
-        <div class="panel-heading">
-          <div>
-            <span class="eyebrow">Case setup</span>
-            <h1>Build the evidence context</h1>
-          </div>
-          <span class="step-count">01</span>
-        </div>
+    <main id="main" class="container">
+      <section class="panel">
+        <h1>Case input</h1>
 
-        <div class="privacy-note">
-          <span aria-hidden="true">◇</span>
-          <p><strong>Use deidentified research data.</strong> Direct identifiers are neither required nor appropriate.</p>
-        </div>
-
-        <label class="field">
-          <span>Demonstration case</span>
-          <select id="sampleSelect" aria-describedby="sampleHelp">
-            <option value="">Loading samples…</option>
-          </select>
-          <small id="sampleHelp">Synthetic cases exercise different routing and safety paths.</small>
-        </label>
-
-        <div class="field-grid two">
-          <label class="field wide">
+        <div class="form-grid three">
+          <label>
+            <span>Sample case</span>
+            <select id="sampleSelect"><option value="">Loading samples...</option></select>
+          </label>
+          <label>
             <span>Case title</span>
             <input id="caseTitle" maxlength="120" autocomplete="off" />
           </label>
-          <label class="field">
+          <label>
             <span>Age</span>
             <input id="ageYears" type="number" min="0" max="130" step="1" />
           </label>
-          <label class="field">
+          <label>
             <span>Sex at birth</span>
             <select id="sexAtBirth">
               <option value="unknown">Unknown</option>
@@ -68,235 +48,181 @@
               <option value="other">Other</option>
             </select>
           </label>
+          <label class="span-two">
+            <span>Symptoms (separate with semicolons)</span>
+            <input id="symptoms" placeholder="chest pain; shortness of breath" />
+          </label>
+          <label class="span-three">
+            <span>Known conditions (separate with semicolons)</span>
+            <input id="conditions" placeholder="hypertension; diabetes" />
+          </label>
         </div>
 
-        <label class="field">
-          <span>Symptoms <em>semicolon separated</em></span>
-          <textarea id="symptoms" rows="3" placeholder="chest pain; dyspnea; weakness"></textarea>
-        </label>
-        <label class="field">
-          <span>Known conditions <em>semicolon separated</em></span>
-          <textarea id="conditions" rows="2" placeholder="hypertension; dyslipidemia"></textarea>
-        </label>
-
-        <div class="subsection-title">
-          <span>Common observations</span>
-          <small>Leave unknown values blank</small>
-        </div>
-        <div class="metric-inputs">
-          <label><span>Systolic <small>mmHg</small></span><input id="obsSystolic" type="number" /></label>
-          <label><span>Diastolic <small>mmHg</small></span><input id="obsDiastolic" type="number" /></label>
-          <label><span>Heart rate <small>bpm</small></span><input id="obsHeartRate" type="number" /></label>
-          <label><span>SpO₂ <small>%</small></span><input id="obsSpo2" type="number" /></label>
-          <label><span>Glucose <small>mg/dL</small></span><input id="obsGlucose" type="number" /></label>
-          <label><span>BMI <small>kg/m²</small></span><input id="obsBmi" type="number" step="0.1" /></label>
-          <label><span>Cholesterol <small>mg/dL</small></span><input id="obsCholesterol" type="number" /></label>
-          <label><span>Max heart rate <small>bpm</small></span><input id="obsMaxHeartRate" type="number" /></label>
-        </div>
-
-        <details class="advanced-fields">
-          <summary>Heart benchmark fields</summary>
-          <div class="field-grid two details-body">
-            <label class="field"><span>Chest pain type (1–4)</span><input id="obsChestPainType" type="number" min="1" max="4" /></label>
-            <label class="field"><span>Rest ECG (0–2)</span><input id="obsRestEcg" type="number" min="0" max="2" /></label>
-            <label class="field"><span>Exercise angina</span><select id="obsExerciseAngina"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>
-            <label class="field"><span>ST depression</span><input id="obsOldpeak" type="number" step="0.1" /></label>
-            <label class="field"><span>ST slope (1–3)</span><input id="obsSlope" type="number" min="1" max="3" /></label>
-            <label class="field"><span>Major vessels (0–3)</span><input id="obsCa" type="number" min="0" max="3" /></label>
-            <label class="field"><span>Thal (3/6/7)</span><input id="obsThal" type="number" /></label>
-            <label class="field"><span>Fasting sugar &gt;120</span><select id="obsFbs"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>
+        <details class="plain-details">
+          <summary>Additional fields</summary>
+          <div class="form-grid four details-content">
+            <label><span>Systolic (mmHg)</span><input id="obsSystolic" type="number" /></label>
+            <label><span>Diastolic (mmHg)</span><input id="obsDiastolic" type="number" /></label>
+            <label><span>Heart rate (bpm)</span><input id="obsHeartRate" type="number" /></label>
+            <label><span>SpO2 (%)</span><input id="obsSpo2" type="number" /></label>
+            <label><span>Glucose (mg/dL)</span><input id="obsGlucose" type="number" /></label>
+            <label><span>BMI</span><input id="obsBmi" type="number" step="0.1" /></label>
+            <label><span>Cholesterol (mg/dL)</span><input id="obsCholesterol" type="number" /></label>
+            <label><span>Max heart rate</span><input id="obsMaxHeartRate" type="number" /></label>
+            <label><span>Chest pain type (1-4)</span><input id="obsChestPainType" type="number" min="1" max="4" /></label>
+            <label><span>Rest ECG (0-2)</span><input id="obsRestEcg" type="number" min="0" max="2" /></label>
+            <label><span>Exercise angina</span><select id="obsExerciseAngina"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>
+            <label><span>ST depression</span><input id="obsOldpeak" type="number" step="0.1" /></label>
+            <label><span>ST slope (1-3)</span><input id="obsSlope" type="number" min="1" max="3" /></label>
+            <label><span>Major vessels (0-3)</span><input id="obsCa" type="number" min="0" max="3" /></label>
+            <label><span>Thal (3/6/7)</span><input id="obsThal" type="number" /></label>
+            <label><span>Fasting sugar &gt;120</span><select id="obsFbs"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>
+            <label class="checkbox-label span-two"><input id="screenComplete" type="checkbox" /><span>Symptom screen complete</span></label>
+            <label class="span-four"><span>Clinical note</span><textarea id="clinicalNote" rows="4" maxlength="8000"></textarea></label>
           </div>
         </details>
 
-        <label class="toggle-field">
-          <input id="screenComplete" type="checkbox" />
-          <span><strong>Symptom screen is complete</strong><small>Allows absent diabetes-screen symptoms to be encoded as “No”.</small></span>
-        </label>
-
-        <label class="field">
-          <span>Deidentified clinical note</span>
-          <textarea id="clinicalNote" rows="4" maxlength="8000" placeholder="Context, uncertainty, and the research question…"></textarea>
-        </label>
-
-        <fieldset class="mode-selector" aria-describedby="modeHelp">
+        <fieldset class="mode-fieldset">
           <legend>Analysis mode</legend>
-          <label class="mode-option selected" id="deterministicModeOption">
-            <input id="modeDeterministic" type="radio" name="analysisMode" value="deterministic" checked />
-            <span><strong>Deterministic</strong><small>Local rules, benchmark models, and reproducible specialist functions.</small></span>
-            <b>Local</b>
-          </label>
-          <label class="mode-option unavailable" id="aiModeOption">
-            <input id="modeAi" type="radio" name="analysisMode" value="ai-agents" disabled />
-            <span><strong>AI agent team</strong><small>Luna plans the roster and independently enriches each approved specialist.</small></span>
-            <b id="aiModeTag">Setup needed</b>
-          </label>
-        </fieldset>
-        <p id="modeHelp" class="mode-help">Both modes keep deterministic safety, routing, scores, confidence, and tool permissions authoritative.</p>
-
-        <section id="aiDisclosure" class="ai-disclosure hidden" aria-labelledby="aiDisclosureTitle">
-          <div class="disclosure-heading">
-            <span aria-hidden="true">↗</span>
-            <div><strong id="aiDisclosureTitle">External AI data use</strong><small id="apiKeyStatus">Checking server configuration…</small></div>
+          <div class="mode-row">
+            <label id="deterministicModeOption" class="mode-option selected">
+              <input id="modeDeterministic" type="radio" name="analysisMode" value="deterministic" checked />
+              <span><strong>Deterministic</strong><small>Local rules and models</small></span>
+            </label>
+            <label id="aiModeOption" class="mode-option unavailable">
+              <input id="modeAi" type="radio" name="analysisMode" value="ai-agents" disabled />
+              <span><strong>AI agents</strong><small id="aiModeTag">Checking setup</small></span>
+            </label>
           </div>
-          <p>The deidentified clinical evidence, local profile, route, model scores, and deterministic baselines are sent to OpenAI. The case title, case ID, and API key are never sent by the browser.</p>
-          <label class="toggle-field disclosure-confirm">
+        </fieldset>
+
+        <div id="aiDisclosure" class="notice hidden">
+          <strong>AI mode sends deidentified case data to OpenAI.</strong>
+          <span id="apiKeyStatus">Checking server configuration...</span>
+          <label class="checkbox-label">
             <input id="deidentifiedConfirm" type="checkbox" />
-            <span><strong>I confirm this case is deidentified</strong><small>Required for every AI-agent run.</small></span>
+            <span>I confirm this case is deidentified</span>
           </label>
-        </section>
-
-        <div id="fallbackNotice" class="fallback-notice hidden" role="status"></div>
-
-        <div class="case-actions">
-          <button id="analyzeButton" class="button button-primary" type="button">
-            <span id="analyzeButtonLabel">Run deterministic analysis</span><span aria-hidden="true">→</span>
-          </button>
-          <button id="resetButton" class="button button-ghost" type="button">Reset sample</button>
         </div>
 
-        <details class="json-panel">
-          <summary>Advanced JSON input</summary>
-          <p>Edit the full case—including timeline and benchmark fields—then load it into the workbench.</p>
-          <textarea id="jsonEditor" rows="12" spellcheck="false" aria-label="Case JSON"></textarea>
-          <div class="inline-actions">
-            <button id="loadJsonButton" class="button button-secondary" type="button">Load JSON</button>
-            <button id="analyzeJsonButton" class="button button-ghost" type="button">Analyze JSON directly</button>
+        <div id="fallbackNotice" class="notice hidden" role="status"></div>
+
+        <div class="button-row">
+          <button id="analyzeButton" class="button primary" type="button"><span id="analyzeButtonLabel">Run deterministic analysis</span></button>
+          <button id="resetButton" class="button" type="button">Reset</button>
+        </div>
+
+        <details class="plain-details">
+          <summary>JSON input</summary>
+          <div class="details-content">
+            <textarea id="jsonEditor" rows="12" spellcheck="false" aria-label="Case JSON"></textarea>
+            <div class="button-row">
+              <button id="loadJsonButton" class="button" type="button">Load JSON</button>
+              <button id="analyzeJsonButton" class="button" type="button">Analyze JSON</button>
+            </div>
           </div>
         </details>
-      </aside>
+      </section>
 
-      <main id="main" class="workspace">
-        <section class="hero" aria-labelledby="heroTitle">
-          <div>
-            <span class="eyebrow">Dynamic Agentic Scout Framework · v0.1</span>
-            <h2 id="heroTitle">Ask <em>how</em> before <em>what</em>.</h2>
-            <p>DASF selects the analytical paradigm first, provisions only the specialists the case can support, and exposes every decision from raw evidence to clinician-review action.</p>
-          </div>
-          <div class="hero-principle">
-            <span>Research boundary</span>
-            <strong>Evidence support, not autonomous care</strong>
-            <p>No diagnosis, medication, dose, procedure, or treatment order.</p>
-          </div>
-        </section>
+      <section id="safetyBanner" class="alert danger hidden" role="alert">
+        <h2>Urgent human assessment required</h2>
+        <ul id="safetyReasons"></ul>
+      </section>
 
-        <section id="safetyBanner" class="safety-banner hidden" role="alert">
-          <div class="safety-icon" aria-hidden="true">!</div>
-          <div><span>Safety escalation</span><h3>Urgent human assessment takes precedence</h3><ul id="safetyReasons"></ul></div>
-        </section>
+      <section id="emptyState" class="panel empty-state">
+        <p>No analysis yet.</p>
+      </section>
 
-        <section id="emptyState" class="empty-state">
-          <div class="empty-orbit" aria-hidden="true"><i></i><i></i><i></i><span>D</span></div>
-          <div>
-            <span class="eyebrow">Ready to route</span>
-            <h3>Choose a synthetic case or enter deidentified evidence.</h3>
-            <p>The run will show data quality, the chosen paradigm and rejected alternatives, the generated roster, four analytics tiers, model influence, and cross-tier consistency.</p>
-          </div>
-          <ol class="preview-steps">
-            <li><span>01</span> Profile evidence</li>
-            <li><span>02</span> Select paradigm</li>
-            <li><span>03</span> Provision agents</li>
-            <li><span>04</span> Reconcile & explain</li>
-          </ol>
-        </section>
-
-        <section id="loadingState" class="loading-state hidden" aria-live="polite" aria-busy="true">
-          <div class="loading-heading"><span class="spinner" aria-hidden="true"></span><div><span id="loadingModeBadge">Coordinator active</span><strong id="loadingLabel">Waiting for the first backend event…</strong></div></div>
-          <div class="pipeline-loading">
-            <div class="loading-stage" data-stage="profile"><i></i><span>Profile</span></div>
-            <div class="loading-stage" data-stage="safety"><i></i><span>Safety</span></div>
-            <div class="loading-stage" data-stage="route"><i></i><span>Route</span></div>
-            <div class="loading-stage" data-stage="blueprint"><i></i><span>Team design</span></div>
-            <div class="loading-stage" data-stage="models"><i></i><span>Models</span></div>
-            <div class="loading-stage" data-stage="agents"><i></i><span>Agents</span></div>
-            <div class="loading-stage" data-stage="consensus"><i></i><span>Consensus</span></div>
-            <div class="loading-stage" data-stage="explainability"><i></i><span>Explain</span></div>
-          </div>
-          <div class="trace-heading"><div><span>Live execution trace</span><strong>What the coordinator is doing</strong></div><small>Conclusions and decision metadata—not hidden chain-of-thought.</small></div>
-          <div id="runTimeline" class="run-timeline" aria-label="Live backend execution events"></div>
-        </section>
-
-        <div id="results" class="results hidden" aria-live="polite">
-          <section class="result-heading">
-            <div><span class="eyebrow">Completed research run</span><h2 id="resultTitle">Case analysis</h2><p id="resultSubtitle"></p></div>
-            <div class="run-id"><span>Audit ID</span><code id="runId"></code></div>
-          </section>
-
-          <section id="providerWarning" class="provider-warning hidden" role="status"></section>
-
-          <section class="kpi-grid" aria-label="Analysis summary">
-            <article><span>Selected paradigm</span><strong id="kpiParadigm">—</strong><small id="kpiParadigmScore">—</small></article>
-            <article><span>Provisioned roster</span><strong id="kpiAgents">—</strong><small id="kpiDynamicAgents">—</small></article>
-            <article><span>Evidence confidence</span><strong id="kpiConfidence">—</strong><small id="kpiConflicts">—</small></article>
-            <article><span>Runtime</span><strong id="kpiRuntime">—</strong><small id="kpiProvider">—</small></article>
-          </section>
-
-          <section class="pipeline-strip" aria-label="DASF pipeline">
-            <div><span>01</span><strong>Profile</strong><small id="pipeQuality">—</small></div><i>→</i>
-            <div><span>02</span><strong>Route</strong><small id="pipeRoute">—</small></div><i>→</i>
-            <div><span>03</span><strong>Blueprint</strong><small id="pipeBlueprint">—</small></div><i>→</i>
-            <div><span>04</span><strong>Provision</strong><small id="pipeProvision">—</small></div><i>→</i>
-            <div><span>05</span><strong>Consensus</strong><small id="pipeConsensus">—</small></div><i>→</i>
-            <div><span>06</span><strong>Explain</strong><small id="pipeExplain">—</small></div>
-          </section>
-
-          <details class="completed-trace" open>
-            <summary><span>Execution transparency</span><strong>Inspect the real step-by-step backend trace</strong></summary>
-            <p>Shows inputs by field name, bounded tools, model/effort, outputs, timing, and fallbacks. It does not expose private chain-of-thought.</p>
-            <div id="completedTimeline" class="run-timeline compact" aria-label="Completed execution events"></div>
-          </details>
-
-          <section class="analysis-grid overview-grid">
-            <article class="card profile-card">
-              <div class="card-heading"><div><span class="eyebrow">Module 01</span><h3>Data profile</h3></div><span id="qualityChip" class="score-chip">—</span></div>
-              <div id="profileBars" class="score-bars"></div>
-              <div class="profile-meta"><div><span>Modalities</span><p id="profileModalities"></p></div><div><span>Model coverage</span><p id="profileModels"></p></div></div>
-              <div id="profileWarnings" class="warning-list"></div>
-            </article>
-
-            <article class="card route-card">
-              <div class="card-heading"><div><span class="eyebrow">Module 02</span><h3>Paradigm decision</h3></div><span id="routeChip" class="badge badge-accent">—</span></div>
-              <p id="routeTask" class="lead-copy"></p>
-              <div id="routeScores" class="route-scores"></div>
-              <div id="routeRationale" class="rationale-box"></div>
-            </article>
-          </section>
-
-          <section class="card roster-card">
-            <div class="card-heading"><div><span class="eyebrow">Modules 03–04</span><h3>Generated agent blueprint</h3><p id="blueprintSummary"></p></div><span id="agentCountChip" class="score-chip">—</span></div>
-            <div id="agentRoster" class="agent-roster"></div>
-            <details class="rejected-agents"><summary>Why other agents were rejected</summary><div id="rejectedAgents"></div></details>
-          </section>
-
-          <section class="tiers-section">
-            <div class="section-heading"><div><span class="eyebrow">Module 05</span><h3>Four-tier clinical analytics</h3></div><p>Each tier can complete, remain partial, abstain, or escalate independently.</p></div>
-            <div id="tierGrid" class="tier-grid"></div>
-          </section>
-
-          <section class="explain-section">
-            <div class="section-heading"><div><span class="eyebrow">Module 06</span><h3>Explainability engine</h3></div><p>Route, roster, model influence, confidence, and consistency remain auditable.</p></div>
-            <div class="analysis-grid explain-grid">
-              <article class="card attribution-card"><div class="card-heading"><div><h4>Feature influence</h4><p>Associative logistic contributions, normalized per model.</p></div></div><div id="attributions"></div></article>
-              <article class="card confidence-card"><div class="card-heading"><div><h4>Confidence decomposition</h4><p>Positive and negative evidence-quality factors.</p></div></div><div id="confidenceFactors"></div></article>
-              <article class="card trace-card"><div class="card-heading"><div><h4>Decision trace</h4><p>What was selected, and why alternatives lost.</p></div></div><ol id="decisionTrace" class="trace-list"></ol></article>
-              <article class="card checks-card"><div class="card-heading"><div><h4>Cross-tier checks</h4><p>Machine-verifiable consistency gates.</p></div></div><div id="consistencyChecks"></div></article>
-            </div>
-            <details class="influence-details"><summary>Inspect evidence influence map</summary><div id="influenceMap" class="influence-map"></div></details>
-            <div id="limitations" class="limitations"></div>
-          </section>
+      <section id="loadingState" class="panel hidden" aria-live="polite" aria-busy="true">
+        <div class="loading-header"><strong id="loadingLabel">Starting analysis...</strong><span id="loadingModeBadge" class="badge">Starting</span></div>
+        <div class="pipeline-loading">
+          <div class="loading-stage" data-stage="profile"><i></i><span>Profile</span></div>
+          <div class="loading-stage" data-stage="safety"><i></i><span>Safety</span></div>
+          <div class="loading-stage" data-stage="route"><i></i><span>Route</span></div>
+          <div class="loading-stage" data-stage="blueprint"><i></i><span>Team</span></div>
+          <div class="loading-stage" data-stage="models"><i></i><span>Models</span></div>
+          <div class="loading-stage" data-stage="agents"><i></i><span>Agents</span></div>
+          <div class="loading-stage" data-stage="consensus"><i></i><span>Consensus</span></div>
+          <div class="loading-stage" data-stage="explainability"><i></i><span>Explain</span></div>
         </div>
+        <div id="runTimeline" class="run-timeline"></div>
+      </section>
 
-        <section class="audit-section">
-          <div class="section-heading"><div><span class="eyebrow">Local audit trail</span><h3>Recent research runs</h3></div><button id="refreshRuns" class="button button-ghost" type="button">Refresh</button></div>
-          <div id="runHistory" class="run-history"><p class="muted">No persisted runs yet.</p></div>
+      <div id="results" class="results hidden" aria-live="polite">
+        <section class="panel result-heading">
+          <div><h1 id="resultTitle">Case analysis</h1><p id="resultSubtitle"></p></div>
+          <div><span>Run ID</span><code id="runId"></code></div>
         </section>
 
-        <footer>
-          <p><strong>DASF research prototype.</strong> Not a medical device. Never use this interface for autonomous diagnosis, treatment, or emergency decisions.</p>
-          <p>Public benchmark sources: UCI Heart Disease · UCI Early Stage Diabetes · MIMIC-IV-ED Demo.</p>
-        </footer>
-      </main>
-    </div>
+        <section id="providerWarning" class="alert hidden" role="status"></section>
 
+        <section class="summary-grid">
+          <article><span>Paradigm</span><strong id="kpiParadigm">-</strong><small id="kpiParadigmScore">-</small></article>
+          <article><span>Agents</span><strong id="kpiAgents">-</strong><small id="kpiDynamicAgents">-</small></article>
+          <article><span>Confidence</span><strong id="kpiConfidence">-</strong><small id="kpiConflicts">-</small></article>
+          <article><span>Runtime</span><strong id="kpiRuntime">-</strong><small id="kpiProvider">-</small></article>
+        </section>
+
+        <section class="panel pipeline-strip">
+          <div><strong>Profile</strong><small id="pipeQuality">-</small></div>
+          <div><strong>Route</strong><small id="pipeRoute">-</small></div>
+          <div><strong>Blueprint</strong><small id="pipeBlueprint">-</small></div>
+          <div><strong>Provision</strong><small id="pipeProvision">-</small></div>
+          <div><strong>Consensus</strong><small id="pipeConsensus">-</small></div>
+          <div><strong>Explain</strong><small id="pipeExplain">-</small></div>
+        </section>
+
+        <details class="panel plain-details">
+          <summary>Execution steps</summary>
+          <div id="completedTimeline" class="run-timeline details-content"></div>
+        </details>
+
+        <section class="content-grid two">
+          <article class="panel">
+            <div class="panel-title"><h2>Data profile</h2><span id="qualityChip" class="badge">-</span></div>
+            <div id="profileBars" class="score-bars"></div>
+            <dl class="simple-list"><dt>Modalities</dt><dd id="profileModalities"></dd><dt>Model coverage</dt><dd id="profileModels"></dd></dl>
+            <div id="profileWarnings" class="warning-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-title"><h2>Paradigm decision</h2><span id="routeChip" class="badge">-</span></div>
+            <p id="routeTask"></p>
+            <div id="routeScores" class="route-scores"></div>
+            <div id="routeRationale" class="notice"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><div><h2>Agents</h2><p id="blueprintSummary"></p></div><span id="agentCountChip" class="badge">-</span></div>
+          <div id="agentRoster" class="agent-roster"></div>
+          <details class="plain-details"><summary>Rejected agents</summary><div id="rejectedAgents" class="details-content"></div></details>
+        </section>
+
+        <section class="panel">
+          <h2>Outputs</h2>
+          <div id="tierGrid" class="tier-grid"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Explainability</h2>
+          <div class="content-grid two explain-grid">
+            <article><h3>Feature influence</h3><div id="attributions"></div></article>
+            <article><h3>Confidence factors</h3><div id="confidenceFactors"></div></article>
+            <article><h3>Decision trace</h3><ol id="decisionTrace" class="trace-list"></ol></article>
+            <article><h3>Consistency checks</h3><div id="consistencyChecks"></div></article>
+          </div>
+          <details class="plain-details"><summary>Evidence influence map</summary><div id="influenceMap" class="influence-map details-content"></div></details>
+          <div id="limitations" class="limitations"></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-title"><h2>Saved runs</h2><button id="refreshRuns" class="button" type="button">Refresh</button></div>
+        <div id="runHistory" class="run-history"><p>No saved runs.</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">Research prototype. Not for diagnosis or treatment.</footer>
     <div id="toast" class="toast hidden" role="status"></div>
   </body>
 </html>
